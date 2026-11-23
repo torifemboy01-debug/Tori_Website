@@ -540,6 +540,9 @@ h1 {
 }
 .char-intro h2 { margin: 0; font-size: clamp(36px, 5vw, 72px); }
 .char-intro p  { margin: 0; opacity: .75; font-size: clamp(15px, 1.4vw, 20px); }
+.char-intro .char-scroll-cue { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0 0 1vh; font-size: 14px; letter-spacing: .06em; opacity: .82; }
+.char-scroll-arrow { animation: char-nudge 1.4s ease-in-out infinite; }
+@keyframes char-nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
 
 /* glowing edge of the circle */
 .portal-ring {
@@ -707,6 +710,7 @@ body.portal-on .tabs { transform: translateY(-110%); }
   .tab-indicator { transition: none; }
   .music-btn, .music-panel, .controls button, .card { transition: none; }
   .char-card, .floor, .c-name { transition: none; }
+  .char-scroll-arrow { animation: none; }
   .topnav, .tabs { transition: none; }
 }
 

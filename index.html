@@ -159,7 +159,7 @@
 
         <div class="char-intro">
           <h2>Character</h2>
-          <p>A small look at the avatar behind the screen.</p>
+          <p class="char-scroll-cue"><span>There’s more below</span><svg class="char-scroll-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 8l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
         </div>
 
         <div class="portal-ring" aria-hidden="true"></div>
@@ -321,7 +321,7 @@
         '#about .cards article:nth-child(2) h3':['💻 Interests','💻 สิ่งที่สนใจ'], '#about .cards article:nth-child(2) li:nth-child(1)':['Programming','การเขียนโปรแกรม'], '#about .cards article:nth-child(2) li:nth-child(2)':['Game Development','การพัฒนาเกม'], '#about .cards article:nth-child(2) li:nth-child(3)':['PC & Technology','คอมพิวเตอร์และเทคโนโลยี'], '#about .cards article:nth-child(2) li:nth-child(4)':['Gaming','เล่นเกม'], '#about .cards article:nth-child(2) li:nth-child(5)':['Modeling','การทำโมเดล'], '#about .cards article:nth-child(2) li:nth-child(6)':['Learning new things','เรียนรู้สิ่งใหม่ ๆ'],
         '#about .cards article:nth-child(3) h3':['🎮 Favorite Games','🎮 เกมโปรด'], '#about .cards article:nth-child(3) .note':['Favorite vehicle: M1A2 Abrams SEP V3','ยานพาหนะที่ชอบ: M1A2 Abrams SEP V3'], '#about .cards article:nth-child(4) h3':['💜 Favorites','💜 สิ่งที่ชอบ'], '#about .cards article:nth-child(4) li:nth-child(1)':['Color: Purple-pink','สี: ม่วงอมชมพู'], '#about .cards article:nth-child(4) li:nth-child(2)':['Food: Tempura shrimp','อาหาร: กุ้งเทมปุระ'], '#about .cards article:nth-child(4) li:nth-child(3)':['Drink: Chocolate milk','เครื่องดื่ม: นมช็อกโกแลต'], '#about .cards article:nth-child(4) li:nth-child(4)':['Animal: Shark','สัตว์: ฉลาม'], '#about .cards article:nth-child(4) li:nth-child(5)':['Season/Holiday: Christmas','เทศกาล: คริสต์มาส'],
         '#about .block-title:nth-of-type(1)':['🌙 My Personality','🌙 นิสัยของเรา'], '#about .block-title:nth-of-type(1) + p':['I’m a friendly ambivert. I can be pretty quiet around people I don’t know, but once I’m comfortable with someone, I can become quite talkative. I love having someone to talk to, enjoy compliments, and appreciate small acts of affection.','เราเป็นคนกลาง ๆ ระหว่างชอบเข้าสังคมกับชอบอยู่เงียบ ๆ ตอนอยู่กับคนไม่คุ้นเคยอาจจะเงียบหน่อย แต่พอสนิทแล้วจะคุยเก่งขึ้น ชอบมีคนคุยด้วย ชอบคำชม และดีใจกับการแสดงความใส่ใจเล็ก ๆ น้อย ๆ'], '#about .block-title:nth-of-type(2)':['💫 My Goals','💫 เป้าหมายของเรา'], '#about .block-title:nth-of-type(2) + p':['My dream is to become a game developer, create my own games, improve my programming skills, and keep learning new things along the way.','ความฝันของเราคือการเป็นนักพัฒนาเกม สร้างเกมของตัวเอง พัฒนาทักษะการเขียนโปรแกรม และเรียนรู้สิ่งใหม่ ๆ ต่อไปเรื่อย ๆ'],
-        '#character .char-intro h2':['Character','ตัวละคร'], '#character .char-intro p':['A small look at the avatar behind the screen.','มาทำความรู้จักอวตารที่อยู่เบื้องหลังหน้าจอกัน'], '.char-introducing':['Introducing','ขอแนะนำ'],
+        '#character .char-intro h2':['Character','ตัวละคร'], '#character .char-scroll-cue span':['There’s more below','เลื่อนลงต่อได้เลย ยังมีอีกนะ'], '.char-introducing':['Introducing','ขอแนะนำ'],
         '#contact h2':['💬 Contact','💬 ติดต่อ'], '#contact .contact > p':['Want to chat, collab or just say hi? You can find me here.','อยากคุย ทำงานด้วยกัน หรือแวะมาทักทาย? ติดต่อเราได้ที่นี่เลย'], '.social-row .soc:nth-child(1) span':['Join my server','เข้าร่วมเซิร์ฟเวอร์'], '.social-row .soc:nth-child(2) span':['Visit my profile','ดูโปรไฟล์'], '.social-row .soc:nth-child(3) span':['Watch my videos','ชมวิดีโอ'], '.social-row .soc:nth-child(4) span':['Follow me','ติดตามเรา'], '.social-row .soc:nth-child(5) span':['Support my work','สนับสนุนผลงาน'],
         '.contact-layout > article:first-child h3':['📇 Contact Info','📇 ข้อมูลติดต่อ'], '.contact-layout > article:first-child p:nth-of-type(1)':['<strong>Name:</strong> Poonyathorn Preechapood','<strong>ชื่อ:</strong> Poonyathorn Preechapood'], '.phone-row strong':['Tel:','โทร:'], '#show-phone':['Show phone number','แสดงเบอร์โทรศัพท์'], '.contact-layout > article:first-child p:nth-of-type(3) strong':['Email:','อีเมล:'], '#background h2':['Background','ประวัติ'],
         '#background .background-story p:nth-child(1)':[
@@ -793,6 +793,7 @@
         const vh = stage.offsetHeight, W = stage.offsetWidth;
 
         if (rect.top > vh || rect.bottom < 0) {     // section is off screen
+          if (rect.top >= vh) entranceDone = false;
           live = false;
           if (lastOn) { document.body.classList.remove('portal-on', 'portal-full'); lastOn = false; }
           return;
@@ -835,6 +836,38 @@
         document.body.classList.toggle('portal-full', filled && exit < 0.02);
         if (on !== lastOn) { document.body.classList.toggle('portal-on', on); lastOn = on; }
       }
+
+      // One wheel/touch gesture whooshes into the portal; the exit stays scroll-driven.
+      let snapBusy = false, entranceDone = false;
+      function snapCharacter(direction) {
+        if (snapBusy) return false;
+        const rect = sec.getBoundingClientRect();
+        const inside = rect.bottom > 0 && rect.top < innerHeight * 0.28;
+        const open = document.body.classList.contains('portal-on');
+        if (!entranceDone && !open && direction > 0 && inside) {
+          const travel = sec.offsetHeight - stage.offsetHeight;
+          snapBusy = true; entranceDone = true;
+          scrollTo({ top: sec.offsetTop + travel * 0.65, behavior: reduce ? 'auto' : 'smooth' });
+        } else return false;
+        setTimeout(() => { snapBusy = false; }, reduce ? 120 : 950);
+        return true;
+      }
+      addEventListener('wheel', (e) => {
+        if (snapBusy) { e.preventDefault(); return; }
+        if (snapCharacter(Math.sign(e.deltaY))) e.preventDefault();
+      }, { passive: false });
+
+      // On touch devices, a vertical swipe is the equivalent of a wheel gesture.
+      let touchStart = null;
+      addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) touchStart = e.touches[0].clientY;
+      }, { passive: true });
+      addEventListener('touchend', (e) => {
+        if (touchStart === null || !e.changedTouches.length) return;
+        const delta = touchStart - e.changedTouches[0].clientY;
+        touchStart = null;
+        if (Math.abs(delta) > 55) setTimeout(() => snapCharacter(Math.sign(delta)), 50);
+      }, { passive: true });
 
       const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
       addEventListener('scroll', request, { passive: true });
