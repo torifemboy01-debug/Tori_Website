@@ -49,9 +49,9 @@
   <header class="topnav">
     <nav aria-label="Top">
       <a href="#about">About me</a>
-      <a href="#character">Character</a>
       <a href="#contact">Contact</a>
       <a href="#background">Background</a>
+      <a href="#character">Character</a>
     </nav>
     <div class="flags" role="group" aria-label="Language">
       <button type="button" class="language-btn active" data-language="en" aria-pressed="true"><img src="flag-us.png" alt=""> EN</button>
@@ -81,9 +81,9 @@
   <!-- Dark blue bar: sticks to the top once you scroll down to it -->
   <div class="tabs" role="navigation" aria-label="Sections">
     <a href="#about" data-target="about" class="active">About me</a>
-    <a href="#character" data-target="character">Character</a>
     <a href="#contact" data-target="contact">Contact</a>
     <a href="#background" data-target="background">Background</a>
+    <a href="#character" data-target="character">Character</a>
     <span class="tab-indicator" aria-hidden="true"></span>
   </div>
 
@@ -152,39 +152,6 @@
         <img src="tank-group.webp" width="1500" height="886" loading="lazy" decoding="async"
              alt="A group of avatars posing on an M1A2 Abrams tank">
       </figure>
-      </div>
-    </section>
-    <section id="character" class="panel character">
-      <div class="char-stage" id="char-stage">
-
-        <div class="char-intro">
-          <h2>Character</h2>
-          <p class="char-scroll-cue"><span>There’s more below</span><svg class="char-scroll-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 8l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-        </div>
-
-        <div class="portal-ring" aria-hidden="true"></div>
-
-        <!-- The new world: revealed through the circle that grows from the middle -->
-        <div class="portal-world">
-          <canvas id="sky" aria-hidden="true"></canvas>
-
-          <div class="scene">
-            <div class="dome" aria-hidden="true"></div>
-            <div class="floor" aria-hidden="true"></div>
-
-            <div class="carousel" id="carousel">
-              <div class="char-introducing" aria-hidden="true">Introducing</div>
-              <div class="c-cards" id="c-cards"></div>
-              <button class="c-arrow prev" id="c-prev" aria-label="Previous character">
-                <svg viewBox="0 0 24 56" width="24" height="56" aria-hidden="true"><path d="M20 3 L4 28 L20 53" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-              <button class="c-arrow next" id="c-next" aria-label="Next character">
-                <svg viewBox="0 0 24 56" width="24" height="56" aria-hidden="true"><path d="M4 3 L20 28 L4 53" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
     <section id="contact" class="panel">
@@ -259,6 +226,39 @@
         <p>The channel has since been deleted, and losing it brought back some difficult feelings. I still hope to start again someday. Now I’m studying Digital Technology in the School of Digital Arts and Technology at Suranaree University of Technology. I want to build a new beginning and share happiness with everyone again. &lt;3</p>
       </div>
     </section>
+    <section id="character" class="panel character">
+      <div class="char-stage" id="char-stage">
+
+        <div class="char-intro">
+          <h2>Character</h2>
+          <p class="char-scroll-cue"><span>There’s more below</span><svg class="char-scroll-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 8l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+        </div>
+
+        <div class="portal-ring" aria-hidden="true"></div>
+
+        <!-- The new world: revealed through the circle that grows from the middle -->
+        <div class="portal-world">
+          <canvas id="sky" aria-hidden="true"></canvas>
+
+          <div class="scene">
+            <div class="dome" aria-hidden="true"></div>
+            <div class="floor" aria-hidden="true"></div>
+
+            <div class="carousel" id="carousel">
+              <div class="char-introducing" aria-hidden="true">Introducing</div>
+              <div class="c-cards" id="c-cards"></div>
+              <button class="c-arrow prev" id="c-prev" aria-label="Previous character">
+                <svg viewBox="0 0 24 56" width="24" height="56" aria-hidden="true"><path d="M20 3 L4 28 L20 53" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="c-arrow next" id="c-next" aria-label="Next character">
+                <svg viewBox="0 0 24 56" width="24" height="56" aria-hidden="true"><path d="M4 3 L20 28 L4 53" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
   </main>
 
   <!-- Music player: click the bubble to open -->
@@ -313,9 +313,9 @@
     (() => {
       const copy = {
         '.gate-kicker':['Welcome','ยินดีต้อนรับ'], '.gate-hint':['🔊 Sound on · music plays when you enter','🔊 เปิดเสียง · เพลงจะเล่นเมื่อคุณกดเข้าชม'],
-        '.topnav nav a:nth-child(1)':['About me','เกี่ยวกับฉัน'], '.topnav nav a:nth-child(2)':['Character','ตัวละคร'], '.topnav nav a:nth-child(3)':['Contact','ติดต่อ'], '.topnav nav a:nth-child(4)':['Background','ประวัติ'],
+        '.topnav nav a:nth-child(1)':['About me','เกี่ยวกับฉัน'], '.topnav nav a:nth-child(2)':['Contact','ติดต่อ'], '.topnav nav a:nth-child(3)':['Background','ประวัติ'], '.topnav nav a:nth-child(4)':['Character','ตัวละคร'],
         '.hero .hello':['Hello','สวัสดี'], '.hero .school':['Institute of Digital Technology and Art @SUT Sutanaree University of Technology & Computer Science @TMU Tokyo Metropolitan University','สาขาเทคโนโลยีดิจิทัลและศิลปะ @SUT มหาวิทยาลัยเทคโนโลยีสุรนารี และวิทยาการคอมพิวเตอร์ @TMU มหาวิทยาลัยมหานครโตเกียว'], '.hero .know-label':['Wanna know me?','อยากรู้จักกันไหม?'],
-        '.tabs a:nth-child(1)':['About me','เกี่ยวกับฉัน'], '.tabs a:nth-child(2)':['Character','ตัวละคร'], '.tabs a:nth-child(3)':['Contact','ติดต่อ'], '.tabs a:nth-child(4)':['Background','ประวัติ'],
+        '.tabs a:nth-child(1)':['About me','เกี่ยวกับฉัน'], '.tabs a:nth-child(2)':['Contact','ติดต่อ'], '.tabs a:nth-child(3)':['Background','ประวัติ'], '.tabs a:nth-child(4)':['Character','ตัวละคร'],
         '#about h2':['👋 Hello, I’m Tori!','👋 สวัสดี เราชื่อโทริ!'], '#about .about > p':['Hi! I’m Tori, a student from Thailand who loves technology, gaming, modeling, and learning new things. I’m interested in programming and game development, and I enjoy exploring new ideas, meeting people, and having fun conversations.','สวัสดี! เราชื่อโทริ เป็นนักศึกษาจากประเทศไทยที่ชอบเทคโนโลยี เกม การทำโมเดล และการเรียนรู้สิ่งใหม่ ๆ สนใจการเขียนโปรแกรมและพัฒนาเกม ชอบสำรวจไอเดียใหม่ ๆ พบปะผู้คน และพูดคุยสนุก ๆ'],
         '#about .cards article:nth-child(1) h3':['👤 Basic Information','👤 ข้อมูลทั่วไป'], '#about .cards article:nth-child(1) p:nth-of-type(1)':['<strong>Name:</strong> Tori Kazuko','<strong>ชื่อ:</strong> Tori Kazuko'], '#about .cards article:nth-child(1) p:nth-of-type(2)':['<strong>Nickname:</strong> Tori','<strong>ชื่อเล่น:</strong> โทริ'], '#about .cards article:nth-child(1) p:nth-of-type(3)':['<strong>Age:</strong> 18','<strong>อายุ:</strong> 18 ปี'], '#about .cards article:nth-child(1) p:nth-of-type(4)':['<strong>Birthday:</strong> February 26','<strong>วันเกิด:</strong> 26 กุมภาพันธ์'], '#about .cards article:nth-child(1) p:nth-of-type(5)':['<strong>Country:</strong> Thailand','<strong>ประเทศ:</strong> ไทย'], '#about .cards article:nth-child(1) p:nth-of-type(6)':['<strong>Occupation:</strong> Student','<strong>อาชีพ:</strong> นักศึกษา'],
         '#about .cards article:nth-child(2) h3':['💻 Interests','💻 สิ่งที่สนใจ'], '#about .cards article:nth-child(2) li:nth-child(1)':['Programming','การเขียนโปรแกรม'], '#about .cards article:nth-child(2) li:nth-child(2)':['Game Development','การพัฒนาเกม'], '#about .cards article:nth-child(2) li:nth-child(3)':['PC & Technology','คอมพิวเตอร์และเทคโนโลยี'], '#about .cards article:nth-child(2) li:nth-child(4)':['Gaming','เล่นเกม'], '#about .cards article:nth-child(2) li:nth-child(5)':['Modeling','การทำโมเดล'], '#about .cards article:nth-child(2) li:nth-child(6)':['Learning new things','เรียนรู้สิ่งใหม่ ๆ'],
