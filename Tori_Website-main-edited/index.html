@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <script>document.documentElement.classList.add('gated');</script>
+  <title>Tori Kazuko</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Entrance screen: the click gives the browser permission to play music right away.
+       It also shows a notice when the page is opened inside an app (TikTok, Discord...) or an old browser. -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-name">
+    <div class="gate-card">
+      <p class="gate-kicker">Welcome</p>
+      <p class="gate-name" id="gate-name">I’m <span class="red">Tori</span> Kazuko</p>
+
+      <div class="gate-notice" id="gate-notice" hidden>
+        <p class="gn-title" id="gn-title"></p>
+        <p class="gn-text" id="gn-text"></p>
+        <ol class="gn-steps" id="gn-steps"></ol>
+        <div class="gn-actions">
+          <button type="button" class="reveal-btn" id="gn-open">Open in browser</button>
+          <button type="button" class="gn-ghost" id="gn-copy">Copy link</button>
+        </div>
+        <input class="gn-url" id="gn-url" type="text" readonly hidden aria-label="Page link">
+      </div>
+
+      <button type="button" class="know-btn gate-enter" id="gate-enter">
+        <span class="know-label" id="gate-enter-label">Enter</span>
+        <svg class="know-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <p class="gate-hint">🔊 Sound on · music plays when you enter</p>
+    </div>
+  </div>
+
+  <!-- Moving stars: sit behind the sections after the first screen -->
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <!-- Top navigation: scrolls away with the page -->
+  <header class="topnav">
+    <nav aria-label="Top">
+      <a href="#about">About me</a>
+      <a href="#contact">Contact</a>
+      <a href="#background">Background</a>
+      <a href="#character">Character</a>
+    </nav>
+    <div class="flags" role="group" aria-label="Language">
+      <button type="button" class="language-btn active" data-language="en" aria-pressed="true"><img src="flag-us.png" alt=""> EN</button>
+      <button type="button" class="language-btn" data-language="th" aria-pressed="false"><img src="flag-th.png" alt=""> TH</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <p class="hello"><span class="hello-line"></span>Hello</p>
+      <h1>I’m <span class="red">Tori</span> Kazuko</h1>
+      <p class="school">
+        Institute of Digital Technology and Art @SUT Sutanaree University of Technology &amp; Computer
+        Science @TMU Tokyo Metropolitan University
+      </p>
+      <a class="know-btn" href="#about">
+        <span class="know-label">Wanna know me?</span>
+        <svg class="know-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+    <img class="hero-img" src="Component_1.png" alt="Tori Kazuko, a black wolf character with glasses and a backpack">
+  </section>
+
+  <!-- Dark blue bar: sticks to the top once you scroll down to it -->
+  <div class="tabs" role="navigation" aria-label="Sections">
+    <a href="#about" data-target="about" class="active">About me</a>
+    <a href="#contact" data-target="contact">Contact</a>
+    <a href="#background" data-target="background">Background</a>
+    <a href="#character" data-target="character">Character</a>
+    <span class="tab-indicator" aria-hidden="true"></span>
+  </div>
+
+  <main>
+    <section id="about" class="panel">
+      <div class="about-layout">
+      <div class="about">
+        <h2>👋 Hello, I’m Tori!</h2>
+        <p>Hi! I’m Tori, a student from Thailand who loves technology, gaming, modeling, and learning new things. I’m interested in programming and game development, and I enjoy exploring new ideas, meeting people, and having fun conversations.</p>
+
+        <div class="cards">
+          <article class="card" tabindex="0">
+            <h3>👤 Basic Information</h3>
+            <p><strong>Name:</strong> Tori Kazuko</p>
+            <p><strong>Nickname:</strong> Tori</p>
+            <p><strong>Age:</strong> 18</p>
+            <p><strong>Birthday:</strong> February 26</p>
+            <p><strong>Country:</strong> Thailand</p>
+            <p><strong>Occupation:</strong> Student</p>
+          </article>
+
+          <article class="card" tabindex="0">
+            <h3>💻 Interests</h3>
+            <ul>
+              <li>Programming</li>
+              <li>Game Development</li>
+              <li>PC &amp; Technology</li>
+              <li>Gaming</li>
+              <li>Modeling</li>
+              <li>Learning new things</li>
+            </ul>
+          </article>
+
+          <article class="card" tabindex="0">
+            <h3>🎮 Favorite Games</h3>
+            <ul>
+              <li>War Thunder</li>
+              <li>Roblox</li>
+              <li>Minecraft</li>
+            </ul>
+            <p class="note">Favorite vehicle: M1A2 Abrams SEP V3</p>
+          </article>
+
+          <article class="card" tabindex="0">
+            <h3>💜 Favorites</h3>
+            <ul>
+              <li>Color: Purple-pink</li>
+              <li>Food: Tempura shrimp</li>
+              <li>Drink: Chocolate milk</li>
+              <li>Animal: Shark</li>
+              <li>Season/Holiday: Christmas</li>
+            </ul>
+          </article>
+        </div>
+
+        <hr>
+        <h3 class="block-title">🌙 My Personality</h3>
+        <p>I’m a friendly ambivert. I can be pretty quiet around people I don’t know, but once I’m comfortable with someone, I can become quite talkative. I love having someone to talk to, enjoy compliments, and appreciate small acts of affection.</p>
+
+        <h3 class="block-title">💫 My Goals</h3>
+        <p>My dream is to become a game developer, create my own games, improve my programming skills, and keep learning new things along the way.</p>
+      </div>
+
+      <!-- Group picture next to the cards -->
+      <figure class="about-art" id="about-art">
+        <img src="tank-group.webp" width="1500" height="886" loading="lazy" decoding="async"
+             alt="A group of avatars posing on an M1A2 Abrams tank">
+      </figure>
+      </div>
+    </section>
+    <section id="contact" class="panel">
+      <div class="contact">
+        <h2>💬 Contact</h2>
+        <p>Want to chat, collab or just say hi? You can find me here.</p>
+
+        <div class="social-row">
+          <a class="soc" style="--brand:#5865f2; --glow:rgba(88,101,242,.55);" href="https://discord.gg/XEMNXen8vj" target="_blank" rel="noopener noreferrer">
+            <img src="icon-discord.png" alt="" width="48" height="48">
+            <strong>Discord</strong>
+            <span>Join my server</span>
+            <i class="soc-go" aria-hidden="true">↗</i>
+          </a>
+          <a class="soc" style="--brand:#1877f2; --glow:rgba(24,119,242,.55);" href="https://www.facebook.com/tori.femboy.uwu/" target="_blank" rel="noopener noreferrer">
+            <img src="icon-facebook.png" alt="" width="48" height="48">
+            <strong>Facebook</strong>
+            <span>Visit my profile</span>
+            <i class="soc-go" aria-hidden="true">↗</i>
+          </a>
+          <a class="soc" style="--brand:#ff1f3d; --glow:rgba(255,31,61,.5);" href="https://www.youtube.com/@Tori_Kazuuu" target="_blank" rel="noopener noreferrer">
+            <img src="icon-youtube.png" alt="" width="48" height="48">
+            <strong>YouTube</strong>
+            <span>Watch my videos</span>
+            <i class="soc-go" aria-hidden="true">↗</i>
+          </a>
+          <a class="soc" style="--brand:#dd2a7b; --glow:rgba(221,42,123,.5); --bar:linear-gradient(90deg,#f58529,#dd2a7b,#8134af);" href="https://www.instagram.com/tori_femboy/" target="_blank" rel="noopener noreferrer">
+            <img src="icon-instagram.png" alt="" width="48" height="48">
+            <strong>Instagram</strong>
+            <span>Follow me</span>
+            <i class="soc-go" aria-hidden="true">↗</i>
+          </a>
+          <a class="soc" style="--brand:#e0457b; --glow:rgba(224,69,123,.55);" href="https://ezdn.app/tori_kazu" target="_blank" rel="noopener noreferrer">
+            <img src="icon-easydonate.png" alt="" width="48" height="48">
+            <strong>Donate<span class="heart" aria-hidden="true">♥</span></strong>
+            <span>Support my work</span>
+            <i class="soc-go" aria-hidden="true">↗</i>
+          </a>
+        </div>
+
+        <div class="contact-layout">
+          <article class="card" tabindex="0">
+            <h3>📇 Contact Info</h3>
+            <p><strong>Name:</strong> Poonyathorn Preechapood</p>
+            <p class="phone-row">
+              <strong>Tel:</strong>
+              <button type="button" class="reveal-btn" id="show-phone">Show phone number</button>
+              <span class="phone-out" id="phone-out" hidden></span>
+            </p>
+            <p><strong>Email:</strong></p>
+            <ul class="mails">
+              <li><a href="mailto:Torifemboy01@gmail.com">Torifemboy01@gmail.com</a></li>
+              <li><a href="mailto:Jawispree@gmail.com">Jawispree@gmail.com</a></li>
+            </ul>
+          </article>
+
+          <article class="card discord no-pop">
+            <h3><img class="h-ico" src="icon-discord.png" alt="" width="34" height="34"> Discord <span class="online" id="discord-online" hidden></span></h3>
+            <iframe src="https://discord.com/widget?id=1557706832951246868&theme=dark" width="350" height="500"
+                    allowtransparency="true" frameborder="0" loading="lazy" title="Discord server widget"
+                    sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="background" class="panel alt">
+      <h2>Background</h2>
+      <div class="background-story">
+        <p>My love for computers started in primary school. Around Grade 5, I became fascinated by PCs and somehow taught myself how to build one. I still don’t know where I picked up all that knowledge, but I loved every bit of it.</p>
+        <p>I graduated from Niphasiri School in Nong Ki, Buriram, with a 4.0 GPA, then continued at Nong Ki Pittayakom School. I met many new friends, though some people treated me disrespectfully, perhaps because I’m a femboy. That was painful, but I made it through. I graduated lower secondary with a 3.2 GPA and upper secondary with a 2.97. I know those grades are not high, but I have never thought I was better than anyone else. I believe everyone deserves to be treated equally, and I try to give love to everyone. I care deeply about other people’s feelings, sometimes so much that I forget to put myself first. School was also difficult: I broke four iPads and often struggled to understand my classes. I missed the application deadline for my old school’s upper-secondary program and nearly had nowhere to study, so I had to sit an entrance exam instead. Things felt heavy, and there was a time when I thought about ending my life.</p>
+        <p>Then, in Grade 12, things began to change. I ranked first in my district and got the opportunity to join an exchange program in Japan, along with several training programs. Around the same time, I started a gaming livestream channel. It grew to 16,000 followers, and making people happy and sharing what I knew gave me a real sense of purpose.</p>
+        <p>The channel has since been deleted, and losing it brought back some difficult feelings. I still hope to start again someday. Now I’m studying Digital Technology in the School of Digital Arts and Technology at Suranaree University of Technology. I want to build a new beginning and share happiness with everyone again. &lt;3</p>
+      </div>
+    </section>
+    <section id="character" class="panel character">
+      <div class="char-stage" id="char-stage">
+
+        <div class="char-intro">
+          <h2>Character</h2>
+          <p class="char-scroll-cue"><span>There’s more below</span><svg class="char-scroll-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 8l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+        </div>
+
+        <div class="portal-ring" aria-hidden="true"></div>
+
+        <!-- The new world: revealed through the circle that grows from the middle -->
+        <div class="portal-world">
+          <canvas id="sky" aria-hidden="true"></canvas>
+
+          <div class="scene">
+            <div class="dome" aria-hidden="true"></div>
+            <div class="floor" aria-hidden="true"></div>
+
+            <div class="carousel" id="carousel">
+              <div class="char-introducing" aria-hidden="true">Introducing</div>
+              <div class="c-cards" id="c-cards"></div>
+              <button class="c-arrow prev" id="c-prev" aria-label="Previous character">
+                <svg viewBox="0 0 24 56" width="24" height="56" aria-hidden="true"><path d="M20 3 L4 28 L20 53" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="c-arrow next" id="c-next" aria-label="Next character">
+                <svg viewBox="0 0 24 56" width="24" height="56" aria-hidden="true"><path d="M4 3 L20 28 L4 53" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Music player: click the bubble to open -->
+  <div class="music" id="music">
+    <section class="music-panel" id="music-panel" aria-label="Music player">
+      <p class="np-title" id="np-title">Flow</p>
+      <p class="np-artist" id="np-artist">CREO</p>
+
+      <input class="seek" id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Song position">
+      <div class="times"><span id="t-cur">0:00</span><span id="t-dur">0:00</span></div>
+
+      <div class="controls">
+        <button id="prev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button id="play" class="play" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <button id="stop" aria-label="Stop"><svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></svg></button>
+        <button id="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      </div>
+
+      <div class="extras">
+        <button id="speed" class="speed" aria-label="Playback speed">1×</button>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+      </div>
+
+      <ul class="tracks" id="tracks"></ul>
+    </section>
+
+    <button class="music-btn" id="music-btn" aria-expanded="false" aria-controls="music-panel" aria-label="Open music player">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M13 21V10l9-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="11" cy="21" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="20" cy="19" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </button>
+    <audio id="audio" preload="auto"></audio>
+  </div>
+
+  <!-- Human check before the phone number is shown -->
+  <dialog id="verify" aria-labelledby="v-title">
+    <h3 id="v-title">Verify you’re human</h3>
+    <p>Select all the wolves 🐺</p>
+    <div class="v-grid" id="v-grid"></div>
+    <p class="v-msg" id="v-msg" role="status" aria-live="polite"></p>
+    <div class="v-actions">
+      <button type="button" class="v-cancel" id="v-cancel">Cancel</button>
+      <button type="button" class="reveal-btn" id="v-ok">Verify</button>
+    </div>
+  </dialog>
+
+  <script>
+    // Keep the page bilingual and remember the visitor's choice on this device.
+    (() => {
+      const copy = {
+        '.gate-kicker':['Welcome','ยินดีต้อนรับ'], '.gate-hint':['🔊 Sound on · music plays when you enter','🔊 เปิดเสียง · เพลงจะเล่นเมื่อคุณกดเข้าชม'],
+        '.topnav nav a:nth-child(1)':['About me','เกี่ยวกับฉัน'], '.topnav nav a:nth-child(2)':['Contact','ติดต่อ'], '.topnav nav a:nth-child(3)':['Background','ประวัติ'], '.topnav nav a:nth-child(4)':['Character','ตัวละคร'],
+        '.hero .hello':['Hello','สวัสดี'], '.hero .school':['Institute of Digital Technology and Art @SUT Sutanaree University of Technology & Computer Science @TMU Tokyo Metropolitan University','สาขาเทคโนโลยีดิจิทัลและศิลปะ @SUT มหาวิทยาลัยเทคโนโลยีสุรนารี และวิทยาการคอมพิวเตอร์ @TMU มหาวิทยาลัยมหานครโตเกียว'], '.hero .know-label':['Wanna know me?','อยากรู้จักกันไหม?'],
+        '.tabs a:nth-child(1)':['About me','เกี่ยวกับฉัน'], '.tabs a:nth-child(2)':['Contact','ติดต่อ'], '.tabs a:nth-child(3)':['Background','ประวัติ'], '.tabs a:nth-child(4)':['Character','ตัวละคร'],
+        '#about h2':['👋 Hello, I’m Tori!','👋 สวัสดี เราชื่อโทริ!'], '#about .about > p':['Hi! I’m Tori, a student from Thailand who loves technology, gaming, modeling, and learning new things. I’m interested in programming and game development, and I enjoy exploring new ideas, meeting people, and having fun conversations.','สวัสดี! เราชื่อโทริ เป็นนักศึกษาจากประเทศไทยที่ชอบเทคโนโลยี เกม การทำโมเดล และการเรียนรู้สิ่งใหม่ ๆ สนใจการเขียนโปรแกรมและพัฒนาเกม ชอบสำรวจไอเดียใหม่ ๆ พบปะผู้คน และพูดคุยสนุก ๆ'],
+        '#about .cards article:nth-child(1) h3':['👤 Basic Information','👤 ข้อมูลทั่วไป'], '#about .cards article:nth-child(1) p:nth-of-type(1)':['<strong>Name:</strong> Tori Kazuko','<strong>ชื่อ:</strong> Tori Kazuko'], '#about .cards article:nth-child(1) p:nth-of-type(2)':['<strong>Nickname:</strong> Tori','<strong>ชื่อเล่น:</strong> โทริ'], '#about .cards article:nth-child(1) p:nth-of-type(3)':['<strong>Age:</strong> 18','<strong>อายุ:</strong> 18 ปี'], '#about .cards article:nth-child(1) p:nth-of-type(4)':['<strong>Birthday:</strong> February 26','<strong>วันเกิด:</strong> 26 กุมภาพันธ์'], '#about .cards article:nth-child(1) p:nth-of-type(5)':['<strong>Country:</strong> Thailand','<strong>ประเทศ:</strong> ไทย'], '#about .cards article:nth-child(1) p:nth-of-type(6)':['<strong>Occupation:</strong> Student','<strong>อาชีพ:</strong> นักศึกษา'],
+        '#about .cards article:nth-child(2) h3':['💻 Interests','💻 สิ่งที่สนใจ'], '#about .cards article:nth-child(2) li:nth-child(1)':['Programming','การเขียนโปรแกรม'], '#about .cards article:nth-child(2) li:nth-child(2)':['Game Development','การพัฒนาเกม'], '#about .cards article:nth-child(2) li:nth-child(3)':['PC & Technology','คอมพิวเตอร์และเทคโนโลยี'], '#about .cards article:nth-child(2) li:nth-child(4)':['Gaming','เล่นเกม'], '#about .cards article:nth-child(2) li:nth-child(5)':['Modeling','การทำโมเดล'], '#about .cards article:nth-child(2) li:nth-child(6)':['Learning new things','เรียนรู้สิ่งใหม่ ๆ'],
+        '#about .cards article:nth-child(3) h3':['🎮 Favorite Games','🎮 เกมโปรด'], '#about .cards article:nth-child(3) .note':['Favorite vehicle: M1A2 Abrams SEP V3','ยานพาหนะที่ชอบ: M1A2 Abrams SEP V3'], '#about .cards article:nth-child(4) h3':['💜 Favorites','💜 สิ่งที่ชอบ'], '#about .cards article:nth-child(4) li:nth-child(1)':['Color: Purple-pink','สี: ม่วงอมชมพู'], '#about .cards article:nth-child(4) li:nth-child(2)':['Food: Tempura shrimp','อาหาร: กุ้งเทมปุระ'], '#about .cards article:nth-child(4) li:nth-child(3)':['Drink: Chocolate milk','เครื่องดื่ม: นมช็อกโกแลต'], '#about .cards article:nth-child(4) li:nth-child(4)':['Animal: Shark','สัตว์: ฉลาม'], '#about .cards article:nth-child(4) li:nth-child(5)':['Season/Holiday: Christmas','เทศกาล: คริสต์มาส'],
+        '#about .block-title:nth-of-type(1)':['🌙 My Personality','🌙 นิสัยของเรา'], '#about .block-title:nth-of-type(1) + p':['I’m a friendly ambivert. I can be pretty quiet around people I don’t know, but once I’m comfortable with someone, I can become quite talkative. I love having someone to talk to, enjoy compliments, and appreciate small acts of affection.','เราเป็นคนกลาง ๆ ระหว่างชอบเข้าสังคมกับชอบอยู่เงียบ ๆ ตอนอยู่กับคนไม่คุ้นเคยอาจจะเงียบหน่อย แต่พอสนิทแล้วจะคุยเก่งขึ้น ชอบมีคนคุยด้วย ชอบคำชม และดีใจกับการแสดงความใส่ใจเล็ก ๆ น้อย ๆ'], '#about .block-title:nth-of-type(2)':['💫 My Goals','💫 เป้าหมายของเรา'], '#about .block-title:nth-of-type(2) + p':['My dream is to become a game developer, create my own games, improve my programming skills, and keep learning new things along the way.','ความฝันของเราคือการเป็นนักพัฒนาเกม สร้างเกมของตัวเอง พัฒนาทักษะการเขียนโปรแกรม และเรียนรู้สิ่งใหม่ ๆ ต่อไปเรื่อย ๆ'],
+        '#character .char-intro h2':['Character','ตัวละคร'], '#character .char-scroll-cue span':['There’s more below','เลื่อนลงต่อได้เลย ยังมีอีกนะ'], '.char-introducing':['Introducing','ขอแนะนำ'],
+        '#contact h2':['💬 Contact','💬 ติดต่อ'], '#contact .contact > p':['Want to chat, collab or just say hi? You can find me here.','อยากคุย ทำงานด้วยกัน หรือแวะมาทักทาย? ติดต่อเราได้ที่นี่เลย'], '.social-row .soc:nth-child(1) span':['Join my server','เข้าร่วมเซิร์ฟเวอร์'], '.social-row .soc:nth-child(2) span':['Visit my profile','ดูโปรไฟล์'], '.social-row .soc:nth-child(3) span':['Watch my videos','ชมวิดีโอ'], '.social-row .soc:nth-child(4) span':['Follow me','ติดตามเรา'], '.social-row .soc:nth-child(5) span':['Support my work','สนับสนุนผลงาน'],
+        '.contact-layout > article:first-child h3':['📇 Contact Info','📇 ข้อมูลติดต่อ'], '.contact-layout > article:first-child p:nth-of-type(1)':['<strong>Name:</strong> Poonyathorn Preechapood','<strong>ชื่อ:</strong> Poonyathorn Preechapood'], '.phone-row strong':['Tel:','โทร:'], '#show-phone':['Show phone number','แสดงเบอร์โทรศัพท์'], '.contact-layout > article:first-child p:nth-of-type(3) strong':['Email:','อีเมล:'], '#background h2':['Background','ประวัติ'],
+        '#background .background-story p:nth-child(1)':[
+          'My love for computers started in primary school. Around Grade 5, I became fascinated by PCs and somehow taught myself how to build one. I still don’t know where I picked up all that knowledge, but I loved every bit of it.',
+          'ความชอบคอมพิวเตอร์ของผมเริ่มตั้งแต่สมัยประถม ประมาณ ป.5 ผมเริ่มสนใจคอมพิวเตอร์มาก และไม่รู้เหมือนกันว่าไปเรียนรู้วิธีประกอบคอมมาจากไหน แต่ตอนนั้นผมชอบมันมากจนประกอบคอมเองได้'
+        ],
+        '#background .background-story p:nth-child(2)':[
+          'I graduated from Niphasiri School in Nong Ki, Buriram, with a 4.0 GPA, then continued at Nong Ki Pittayakom School. I met many new friends, though some people treated me disrespectfully, perhaps because I’m a femboy. That was painful, but I made it through. I graduated lower secondary with a 3.2 GPA and upper secondary with a 2.97. I know those grades are not high, but I have never thought I was better than anyone else. I believe everyone deserves to be treated equally, and I try to give love to everyone. I care deeply about other people’s feelings, sometimes so much that I forget to put myself first. School was also difficult: I broke four iPads and often struggled to understand my classes. I missed the application deadline for my old school’s upper-secondary program and nearly had nowhere to study, so I had to sit an entrance exam instead. Things felt heavy, and there was a time when I thought about ending my life.',
+          'ผมจบชั้นประถมจากโรงเรียนนิภาศิริ อำเภอหนองกี่ จังหวัดบุรีรัมย์ ด้วยเกรดเฉลี่ย 4.0 แล้วเรียนต่อที่โรงเรียนหนองกี่พิทยาคม ผมได้รู้จักเพื่อนใหม่หลายคน แต่ก็มีบางคนปฏิบัติกับผมอย่างไม่ให้เกียรติ อาจเป็นเพราะผมเป็นเฟมบอย เรื่องนั้นทำให้รู้สึกแย่มาก แต่ผมก็ผ่านมันมาได้ ผมจบมัธยมต้นด้วยเกรดเฉลี่ย 3.2 และมัธยมปลาย 2.97 ผมรู้ว่าเกรดไม่ได้สูง แต่ผมไม่เคยมองว่าตัวเองเก่งกว่าใคร ผมเชื่อว่าทุกคนควรได้รับการปฏิบัติอย่างเท่าเทียม และพยายามมอบความรักให้ทุกคน ผมใส่ใจความรู้สึกคนอื่นมาก บางครั้งก็แทบลืมนึกถึงตัวเอง การเรียนเองก็ยากสำหรับผม ผมทำ iPad พังไป 4 เครื่องและมักเรียนไม่ค่อยเข้าใจ พอจะขึ้น ม.ปลาย ผมลืมสมัครโควตาโรงเรียนเดิมจนเกือบไม่มีที่เรียน สุดท้ายเลยต้องสอบเข้าใหม่ ช่วงนั้นหนักหนามาก และผมเคยมีความคิดไม่อยากมีชีวิตอยู่ต่อ'
+        ],
+        '#background .background-story p:nth-child(3)':[
+          'Then, in Grade 12, things began to change. I ranked first in my district and got the opportunity to join an exchange program in Japan, along with several training programs. Around the same time, I started a gaming livestream channel. It grew to 16,000 followers, and making people happy and sharing what I knew gave me a real sense of purpose.',
+          'แต่พอถึง ม.6 ก็เริ่มมีเรื่องดี ๆ เกิดขึ้น ผมสอบได้อันดับ 1 ของอำเภอ และได้ไปแลกเปลี่ยนที่ประเทศญี่ปุ่น รวมถึงเข้าร่วมการอบรมต่าง ๆ ช่วงนั้นผมเริ่มทำช่องไลฟ์สตรีมเกมด้วย จนมีผู้ติดตาม 16,000 คน การได้ทำให้คนอื่นมีความสุขและแบ่งปันความรู้ที่มี ทำให้ผมรู้สึกมีความหมายมาก'
+        ],
+        '#background .background-story p:nth-child(4)':[
+          'The channel has since been deleted, and losing it brought back some difficult feelings. I still hope to start again someday. Now I’m studying Digital Technology in the School of Digital Arts and Technology at Suranaree University of Technology. I want to build a new beginning and share happiness with everyone again. <3',
+          'ตอนนี้ช่องนั้นถูกลบไปแล้ว และการสูญเสียมันทำให้ความรู้สึกเศร้า ๆ กลับมาอีกครั้ง แต่ผมก็ยังอยากเริ่มต้นทำช่องใหม่ ตอนนี้ผมกำลังศึกษาระดับปริญญาตรี สาขาเทคโนโลยีดิจิทัล คณะศาสตร์และศิลป์ดิจิทัล มหาวิทยาลัยเทคโนโลยีสุรนารี และอยากเริ่มต้นใหม่เพื่อมอบความสุขให้ทุกคนอีกครั้ง <3'
+        ],
+        '#v-title':['Verify you’re human','ยืนยันว่าคุณเป็นมนุษย์'], '#verify > p:first-of-type':['Select all the wolves 🐺','เลือกหมาป่าทั้งหมด 🐺'], '#v-cancel':['Cancel','ยกเลิก'], '#v-ok':['Verify','ยืนยัน'],
+      };
+      const language = document.querySelectorAll('[data-language]');
+      function applyLanguage(lang) {
+        const th = lang === 'th'; document.documentElement.lang = lang;
+        language.forEach(b => { const on=b.dataset.language===lang; b.classList.toggle('active',on); b.setAttribute('aria-pressed',String(on)); });
+        Object.entries(copy).forEach(([selector, pair]) => { const el=document.querySelector(selector); if(el) el.innerHTML=pair[th?1:0]; });
+        document.querySelector('.hero-img').alt = th ? 'โทริ คาซึโกะ ตัวละครหมาป่าสีดำสวมแว่นและสะพายเป้' : 'Tori Kazuko, a black wolf character with glasses and a backpack';
+        try { localStorage.setItem('tori-language',lang); } catch(e) {}
+      }
+      language.forEach(b => b.addEventListener('click', () => applyLanguage(b.dataset.language)));
+      let saved='en'; try { saved=localStorage.getItem('tori-language') || 'en'; } catch(e) {} applyLanguage(saved);
+    })();
+  </script>
+  <script>
+    const bar = document.querySelector('.tabs');
+    const tabs = bar.querySelectorAll('a');
+    const indicator = bar.querySelector('.tab-indicator');
+    const sections = document.querySelectorAll('.panel');
+
+    // Slide the underline under the given tab
+    function moveIndicator(tab, animate = true) {
+      indicator.style.transition = animate ? '' : 'none';
+      indicator.style.width = tab.offsetWidth + 'px';
+      indicator.style.top = (tab.offsetTop + tab.offsetHeight - 2) + 'px';
+      indicator.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+      if (!animate) { indicator.offsetWidth; indicator.style.transition = ''; }
+    }
+
+    function setActive(id) {
+      let current;
+      tabs.forEach((t) => {
+        const on = t.dataset.target === id;
+        t.classList.toggle('active', on);
+        if (on) current = t;
+      });
+      if (!current) return;
+      moveIndicator(current);
+      // On narrow screens keep the active tab visible in the scrolling bar
+      const target = current.offsetLeft - (bar.clientWidth - current.offsetWidth) / 2;
+      bar.scrollTo({ left: target, behavior: 'smooth' });
+    }
+
+    // Highlight the tab of the section currently on screen
+    let locked = false;   // while a tab click is scrolling the page
+    const io = new IntersectionObserver((entries) => {
+      if (locked) return;
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((s) => io.observe(s));
+
+    // Clicking a tab: slide the underline right away, then let the page scroll
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      locked = true;
+      setActive(t.dataset.target);
+      setTimeout(() => { locked = false; }, 1000);
+    }));
+
+    // Place the underline correctly on load and when the layout changes
+    const place = () => moveIndicator(bar.querySelector('a.active'), false);
+    place();
+    window.addEventListener('resize', place);
+    if (document.fonts) document.fonts.ready.then(place);
+  </script>
+  <script>
+    // ---------- Music player ----------
+    const songs = [
+      { title: 'Flow',         artist: 'CREO',      src: 'music/Flow.mp3' },
+      { title: 'New Horizons', artist: 'Protostar', src: 'music/New_Horizons.mp3' }
+    ];
+    const speeds = [1, 1.25, 1.5, 2, 0.75];
+    const $ = (id) => document.getElementById(id);
+    const audio = $('audio'), music = $('music'), seek = $('seek');
+    let cur = 0, speedI = 0, dragging = false, startedAt = 0;
+
+    const fmt = (s) => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
+
+    // Track list
+    songs.forEach((s, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<button><span></span><small></small></button>';
+      li.querySelector('span').textContent = s.title;
+      li.querySelector('small').textContent = s.artist;
+      li.firstChild.addEventListener('click', () => { load(i); audio.play(); });
+      $('tracks').appendChild(li);
+    });
+
+    function load(i) {
+      cur = (i + songs.length) % songs.length;
+      audio.src = songs[cur].src;
+      audio.defaultPlaybackRate = speeds[speedI];
+      audio.playbackRate = speeds[speedI];
+      $('np-title').textContent = songs[cur].title;
+      $('np-artist').textContent = songs[cur].artist;
+      seek.value = 0; $('t-cur').textContent = '0:00'; $('t-dur').textContent = '0:00';
+      [...$('tracks').children].forEach((li, n) => li.classList.toggle('on', n === cur));
+    }
+
+    // Open / close
+    const setOpen = (open) => {
+      music.classList.toggle('open', open);
+      $('music-btn').setAttribute('aria-expanded', open);
+    };
+    $('music-btn').addEventListener('click', () => setOpen(!music.classList.contains('open')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('pointerdown', (e) => { if (!music.contains(e.target)) setOpen(false); });
+
+    // Controls
+    $('play').addEventListener('click', () => {
+      if (Date.now() - startedAt < 500) return;   // the click that unlocked autoplay
+      audio.paused ? audio.play() : audio.pause();
+    });
+    $('stop').addEventListener('click', () => { audio.pause(); audio.currentTime = 0; });
+    $('prev').addEventListener('click', () => { load(cur - 1); audio.play(); });
+    $('next').addEventListener('click', () => { load(cur + 1); audio.play(); });
+    $('speed').addEventListener('click', () => {
+      speedI = (speedI + 1) % speeds.length;
+      audio.playbackRate = audio.defaultPlaybackRate = speeds[speedI];
+      $('speed').textContent = speeds[speedI] + '×';
+    });
+    $('vol').addEventListener('input', (e) => { audio.volume = e.target.value; });
+
+    // Seek bar
+    seek.addEventListener('input', () => {
+      dragging = true;
+      $('t-cur').textContent = fmt(seek.value / 100 * audio.duration);
+    });
+    seek.addEventListener('change', () => {
+      audio.currentTime = seek.value / 100 * audio.duration;
+      dragging = false;
+    });
+
+    // Keep the UI in sync with the audio
+    audio.addEventListener('timeupdate', () => {
+      if (dragging || !audio.duration) return;
+      seek.value = audio.currentTime / audio.duration * 100;
+      $('t-cur').textContent = fmt(audio.currentTime);
+    });
+    audio.addEventListener('loadedmetadata', () => { $('t-dur').textContent = fmt(audio.duration); });
+    audio.addEventListener('play',  () => { music.classList.add('playing');    $('play').setAttribute('aria-label', 'Pause'); });
+    audio.addEventListener('pause', () => { music.classList.remove('playing'); $('play').setAttribute('aria-label', 'Play'); });
+    audio.addEventListener('ended', () => { load(cur + 1); audio.play(); });   // playlist loops
+
+    // Start Flow when the site loads (browsers may wait for the first tap or click)
+    audio.volume = 0.7;
+    load(0);
+    // Touch screens only count a tap once the finger lifts, so listen for several events
+    const unlockEvents = ['pointerup', 'click', 'touchend', 'keydown'];
+    const tryStart = () => audio.play().catch(() => {
+      const unlock = () => {
+        startedAt = Date.now();
+        audio.play().catch(() => {});
+        unlockEvents.forEach((t) => document.removeEventListener(t, unlock, true));
+      };
+      unlockEvents.forEach((t) => document.addEventListener(t, unlock, true));
+    });
+    tryStart();
+
+    // Show a clear message if the song file can't be found
+    audio.addEventListener('error', () => {
+      $('np-artist').textContent = 'Can’t load ' + songs[cur].src + ' — check the music folder';
+    });
+  </script>
+  <script>
+    // ---------- Moving starfield (visible after the first screen) ----------
+    (() => {
+      const cv = document.getElementById('stars');
+      const ctx = cv.getContext('2d');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let W, H, stars = [];
+      let tx = 0, ty = 0, cx = 0, cy = 0, lastMove = -1e9, last = 0;
+
+      function init() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        W = innerWidth; H = innerHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.min(Math.round(W * H / 8000), 260);
+        stars = Array.from({ length: n }, () => {
+          const z = Math.pow(Math.random(), 1.6) * 0.9 + 0.1;   // depth: 0.1 far … 1 near
+          return {
+            x: Math.random() * W, y: Math.random() * H, z,
+            r: 0.4 + z * 1.6,
+            vx: (Math.random() - 0.5) * 10 * z,
+            vy: (Math.random() - 0.5) * 6 * z,
+            tw: Math.random() * 6.28, ts: 0.6 + Math.random() * 1.6
+          };
+        });
+        draw(performance.now());
+      }
+
+      const wrap = (v, size) => { const m = size + 40; return ((v + 20) % m + m) % m - 20; };
+
+      function draw(t) {
+        ctx.clearRect(0, 0, W, H);
+        const sy = window.scrollY;
+        for (const s of stars) {
+          // camera: mouse parallax + a little scroll depth; near stars move most
+          const px = wrap(s.x - cx * 90 * s.z, W);
+          const py = wrap(s.y - cy * 60 * s.z - sy * 0.18 * s.z, H);
+          const tw = 0.5 + 0.5 * Math.sin(t / 1000 * s.ts + s.tw);
+          const a = (0.35 + 0.65 * tw) * (0.4 + 0.6 * s.z);
+          if (s.z > 0.75) {                       // soft glow on the closest stars
+            ctx.fillStyle = 'rgba(160,185,255,' + (a * 0.18) + ')';
+            ctx.beginPath(); ctx.arc(px, py, s.r * 3.2, 0, 6.283); ctx.fill();
+          }
+          ctx.fillStyle = 'rgba(255,255,255,' + a + ')';
+          ctx.beginPath(); ctx.arc(px, py, s.r, 0, 6.283); ctx.fill();
+        }
+      }
+
+      function frame(t) {
+        const dt = Math.min((t - last) / 1000, 0.05); last = t;
+        // idle (or touch screen): the camera sways gently by itself
+        if (t - lastMove > 3000) { tx = Math.sin(t / 4200) * 0.6; ty = Math.cos(t / 5600) * 0.4; }
+        cx += (tx - cx) * 0.05; cy += (ty - cy) * 0.05;
+        for (const s of stars) { s.x += s.vx * dt; s.y += s.vy * dt; }
+        if (window.scrollY > 8 && !document.body.classList.contains('portal-full')) draw(t);   // nothing to draw while only the first screen is showing
+        requestAnimationFrame(frame);
+      }
+
+      addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        tx = (e.clientX / W - 0.5) * 2; ty = (e.clientY / H - 0.5) * 2;
+        lastMove = performance.now();
+      });
+      addEventListener('resize', init);
+      init();
+      if (!reduce) requestAnimationFrame(frame);
+      else addEventListener('scroll', () => draw(0), { passive: true });
+    })();
+  </script>
+  <script>
+    // ---------- About me cards: tilt toward the mouse like a card being inspected ----------
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          card.style.setProperty('--rx', ((0.5 - py) * 12).toFixed(2) + 'deg');
+          card.style.setProperty('--ry', ((px - 0.5) * 12).toFixed(2) + 'deg');
+          card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+          card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        });
+      });
+    })();
+  </script>
+  <script>
+    // ---------- Character: circle from the middle → night sky, rising blue hill, card carousel ----------
+    (() => {
+      // ✏️ Your characters. Add, remove or rename as you like (name shows above the card, label is on the card)
+      const characters = [
+        { name: 'My Avatar', label: 'A black wolf avatar with glasses and a backpack.', details: 'Wolf · Glasses · Backpack', image: 'Component_1.png' },
+        { name: 'Character 2', label: 'Add another character image and description here.', details: 'NEW CHARACTER' },
+        { name: 'Character 3', label: 'Add another character image and description here.', details: 'NEW CHARACTER' },
+        { name: 'Character 4', label: 'Add another character image and description here.', details: 'NEW CHARACTER' },
+        { name: 'Character 5', label: 'Add another character image and description here.', details: 'NEW CHARACTER' }
+      ];
+
+      const sec = document.getElementById('character');
+      const stage = document.getElementById('char-stage');
+      const scene = stage.querySelector('.scene');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      let ticking = false, lastOn = false, live = false;
+
+      /* ---------- Carousel ---------- */
+      const box = document.getElementById('c-cards');
+      const n = characters.length;
+      let cur = 0;
+      const cards = characters.map((ch, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'char-card';
+        b.innerHTML = '<span class="c-name"></span><span class="char-art-frame"><img class="char-art"></span><span class="char-info"><span class="char-eyebrow">CHARACTER PROFILE</span><span class="char-title"></span><span class="c-label"></span><span class="char-details">Glasses <i>·</i> Backpack <i>·</i> Wolf</span></span>';
+        if (ch.image) {
+          b.querySelector('.char-art').src = ch.image;
+          b.querySelector('.char-art').alt = ch.name + ', a black wolf avatar with glasses and a backpack';
+        }
+        b.querySelector('.char-title').textContent = ch.name;
+        b.querySelector('.char-details').textContent = ch.details;
+        b.classList.toggle('has-art', Boolean(ch.image));
+        b.querySelector('.c-name').textContent = ch.name;
+        b.querySelector('.c-label').textContent = ch.label;
+        b.addEventListener('click', () => {
+          if (b.dataset.pos === '-1') go(-1);
+          else if (b.dataset.pos === '1') go(1);
+        });
+        box.appendChild(b);
+        return b;
+      });
+      function render() {
+        cards.forEach((el, i) => {
+          let o = (((i - cur) % n) + n) % n;
+          if (o > n / 2) o -= n;
+          el.dataset.pos = o === 0 ? '0' : o === -1 ? '-1' : o === 1 ? '1' : o < 0 ? 'far-l' : 'far-r';
+          el.tabIndex = Math.abs(o) <= 1 ? 0 : -1;
+        });
+      }
+      function go(d) { cur = (cur + d + n) % n; render(); }
+      document.getElementById('c-prev').addEventListener('click', () => go(-1));
+      document.getElementById('c-next').addEventListener('click', () => go(1));
+      document.addEventListener('keydown', (e) => {
+        if (!document.body.classList.contains('portal-on')) return;
+        if (e.key === 'ArrowLeft') go(-1);
+        if (e.key === 'ArrowRight') go(1);
+      });
+      // swipe
+      let sx = null;
+      box.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+      box.addEventListener('pointerup', (e) => {
+        if (sx !== null && Math.abs(e.clientX - sx) > 60) go(e.clientX < sx ? 1 : -1);
+        sx = null;
+      });
+      render();
+
+      /* ---------- Night sky: stars, milky way, shooting stars ---------- */
+      const sky = document.getElementById('sky');
+      const sctx = sky.getContext('2d');
+      const PAD = 60;
+      let SW = 0, SH = 0, dpr = 1, layer = null, glints = [], meteors = [];
+      let nextMeteor = 1, mx = 0, my = 0, cmx = 0, cmy = 0, lastT = 0, drawnOnce = false;
+
+      function buildSky() {
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        SW = stage.offsetWidth; SH = stage.offsetHeight;
+        sky.width = SW * dpr; sky.height = SH * dpr;
+        const LW = SW + PAD * 2, LH = SH + PAD * 2;
+        layer = document.createElement('canvas');
+        layer.width = LW * dpr; layer.height = LH * dpr;
+        const g = layer.getContext('2d');
+        g.scale(dpr, dpr);
+
+        // milky way: a soft glowing band
+        const ang = -0.45, cx = LW * 0.5, cy = LH * 0.36;
+        g.save();
+        g.translate(cx, cy); g.rotate(ang);
+        const grad = g.createLinearGradient(0, -LH * 0.3, 0, LH * 0.3);
+        grad.addColorStop(0,   'rgba(120,140,255,0)');
+        grad.addColorStop(0.35,'rgba(120,140,255,.05)');
+        grad.addColorStop(0.5, 'rgba(235,225,255,.13)');
+        grad.addColorStop(0.65,'rgba(120,140,255,.05)');
+        grad.addColorStop(1,   'rgba(120,140,255,0)');
+        g.fillStyle = grad;
+        g.fillRect(-LW, -LH * 0.3, LW * 2, LH * 0.6);
+        g.restore();
+
+        // thousands of tiny stars, denser along the band
+        const colors = ['255,255,255', '255,255,255', '210,225,255', '255,236,205', '255,214,235'];
+        const total = Math.min(1100, Math.round(SW * SH / 2400));
+        const sigma = LH * 0.16;
+        for (let k = 0, placed = 0; placed < total && k < total * 8; k++) {
+          const x = Math.random() * LW, y = Math.random() * LH;
+          const d = -(x - cx) * Math.sin(ang) + (y - cy) * Math.cos(ang);
+          if (Math.random() > 0.3 + 0.7 * Math.exp(-d * d / (2 * sigma * sigma))) continue;
+          placed++;
+          const r = Math.random() < 0.07 ? 1.2 + Math.random() * 0.8 : 0.35 + Math.random() * 0.7;
+          g.fillStyle = 'rgba(' + colors[(Math.random() * colors.length) | 0] + ',' + (0.25 + Math.random() * 0.65).toFixed(2) + ')';
+          if (r < 0.9) g.fillRect(x, y, r * 1.4, r * 1.4);
+          else { g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); }
+        }
+
+        // a few brighter stars that twinkle
+        glints = Array.from({ length: 60 }, () => ({
+          x: Math.random() * SW, y: Math.random() * SH * 0.75,
+          r: 1.1 + Math.random() * 1.3,
+          ph: Math.random() * 6.28, sp: 0.8 + Math.random() * 1.8,
+          col: colors[(Math.random() * colors.length) | 0]
+        }));
+        drawnOnce = false;
+      }
+
+      function spawnMeteor(delay) {
+        const a = (24 + Math.random() * 18) * Math.PI / 180;
+        const sp = 800 + Math.random() * 500;
+        meteors.push({
+          x: SW * (0.35 + Math.random() * 0.75), y: -30 + Math.random() * SH * 0.3,
+          ux: -Math.cos(a), uy: Math.sin(a), sp,
+          len: 90 + Math.random() * 120, life: 0.8 + Math.random() * 0.6, age: -delay
+        });
+      }
+
+      function drawSky(t, dt) {
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sctx.clearRect(0, 0, SW, SH);
+        cmx += (mx - cmx) * 0.05; cmy += (my - cmy) * 0.05;
+        sctx.drawImage(layer, -PAD - cmx * 14, -PAD - cmy * 10, SW + PAD * 2, SH + PAD * 2);
+
+        for (const s of glints) {
+          const a = reduce ? 0.8 : 0.55 + 0.45 * Math.sin(t / 1000 * s.sp + s.ph);
+          const x = s.x - cmx * 26, y = s.y - cmy * 18;
+          sctx.fillStyle = 'rgba(' + s.col + ',' + (a * 0.16).toFixed(3) + ')';
+          sctx.beginPath(); sctx.arc(x, y, s.r * 3.4, 0, 6.283); sctx.fill();
+          sctx.fillStyle = 'rgba(' + s.col + ',' + a.toFixed(3) + ')';
+          sctx.beginPath(); sctx.arc(x, y, s.r, 0, 6.283); sctx.fill();
+        }
+
+        if (reduce) return;
+        nextMeteor -= dt;
+        if (nextMeteor <= 0) {                      // starfall
+          spawnMeteor(0);
+          if (Math.random() < 0.3) { spawnMeteor(0.15); spawnMeteor(0.3); }
+          nextMeteor = 1.2 + Math.random() * 2.6;
+        }
+        sctx.lineCap = 'round';
+        meteors = meteors.filter((m) => m.age < m.life);
+        for (const m of meteors) {
+          m.age += dt;
+          if (m.age < 0) continue;
+          m.x += m.ux * m.sp * dt; m.y += m.uy * m.sp * dt;
+          const alpha = Math.sin(Math.PI * clamp(m.age / m.life));
+          const tx = m.x - m.ux * m.len, ty = m.y - m.uy * m.len;
+          const lg = sctx.createLinearGradient(tx, ty, m.x, m.y);
+          lg.addColorStop(0, 'rgba(255,255,255,0)');
+          lg.addColorStop(1, 'rgba(255,255,255,' + alpha.toFixed(2) + ')');
+          sctx.strokeStyle = lg; sctx.lineWidth = 1.6;
+          sctx.beginPath(); sctx.moveTo(tx, ty); sctx.lineTo(m.x, m.y); sctx.stroke();
+          sctx.fillStyle = 'rgba(255,255,255,' + alpha.toFixed(2) + ')';
+          sctx.beginPath(); sctx.arc(m.x, m.y, 1.8, 0, 6.283); sctx.fill();
+        }
+      }
+
+      function skyLoop(t) {
+        requestAnimationFrame(skyLoop);
+        const dt = Math.min((t - lastT) / 1000, 0.05); lastT = t;
+        if (!live) return;                          // only draw while the new world is on screen
+        if (reduce && drawnOnce) return;
+        drawSky(t, dt); drawnOnce = true;
+      }
+
+      addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2;
+      });
+      let rz;
+      addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(buildSky, 150); });
+      buildSky();
+      requestAnimationFrame(skyLoop);
+
+      /* ---------- Scroll: circle grows from the middle, hill rises, bars slide away ---------- */
+      function update() {
+        ticking = false;
+        const rect = sec.getBoundingClientRect();
+        const vh = stage.offsetHeight, W = stage.offsetWidth;
+
+        if (rect.top > vh || rect.bottom < 0) {     // section is off screen
+          if (rect.top >= vh) entranceDone = false;
+          live = false;
+          if (lastOn) { document.body.classList.remove('portal-on', 'portal-full'); lastOn = false; }
+          return;
+        }
+
+        const travel = sec.offsetHeight - vh;
+        const scrolled = -rect.top;
+        const p = clamp(scrolled / travel);
+
+        const cx = W * 0.5, cy = vh * 0.5;          // the middle
+        const maxR = Math.hypot(cx, cy) + 60;
+        const r0 = clamp(Math.min(W, vh) * 0.09, 52, 100);
+
+        const a = clamp(p / 0.1);                   // 1) a small circle appears
+        const g = clamp((p - 0.1) / 0.5);           // 2) it grows until it fills the screen
+        const r = a < 1 ? r0 * (1 - Math.pow(1 - a, 2)) : r0 + (maxR - r0) * Math.pow(g, 1.8);
+        const rise = 1 - Math.pow(1 - g, 3);        // the blue hill climbs up while it grows
+        // Tie the exit to the sticky stage releasing, so the scene stays visible
+        // until Contact starts rising into view instead of leaving a blank sky.
+        const exit = reduce ? 0 : clamp((vh - rect.bottom) / (vh * 0.92));
+
+        stage.style.setProperty('--cx', cx + 'px');
+        stage.style.setProperty('--cy', cy + 'px');
+        stage.style.setProperty('--r', r.toFixed(1) + 'px');
+        stage.style.setProperty('--ring', (a * (1 - clamp((r / maxR - 0.85) / 0.15))).toFixed(2));
+        stage.style.setProperty('--rise', rise.toFixed(3));
+        stage.style.setProperty('--exit', exit.toFixed(3));
+        stage.style.setProperty('--exit-y', (exit * 4).toFixed(2) + 'vh');
+        scene.style.pointerEvents = exit >= 0.35 ? 'none' : '';
+        stage.classList.toggle('leaving', exit > 0.001);
+        stage.style.setProperty('--intro', (1 - clamp(g * 3)).toFixed(2));
+        stage.style.setProperty('--t', clamp((g - 0.8) / 0.2).toFixed(2));
+
+        live = r > 1;
+
+        // 3) screen is full: the blue bars slide away
+        // the bars come back only after the world has mostly dissolved (not while the cards are still sharp)
+        const filled = r >= maxR * 0.97;
+        const on = filled && exit < 0.5;
+        document.body.classList.toggle('portal-full', filled && exit < 0.02);
+        if (on !== lastOn) { document.body.classList.toggle('portal-on', on); lastOn = on; }
+      }
+
+      // One wheel/touch gesture whooshes into the portal; the exit stays scroll-driven.
+      let snapBusy = false, entranceDone = false;
+      function snapCharacter(direction) {
+        if (snapBusy) return false;
+        const rect = sec.getBoundingClientRect();
+        const inside = rect.bottom > 0 && rect.top < innerHeight * 0.28;
+        const open = document.body.classList.contains('portal-on');
+        if (!entranceDone && !open && direction > 0 && inside) {
+          const travel = sec.offsetHeight - stage.offsetHeight;
+          snapBusy = true; entranceDone = true;
+          scrollTo({ top: sec.offsetTop + travel * 0.65, behavior: reduce ? 'auto' : 'smooth' });
+        } else return false;
+        setTimeout(() => { snapBusy = false; }, reduce ? 120 : 950);
+        return true;
+      }
+      addEventListener('wheel', (e) => {
+        if (snapBusy) { e.preventDefault(); return; }
+        if (snapCharacter(Math.sign(e.deltaY))) e.preventDefault();
+      }, { passive: false });
+
+      // On touch devices, a vertical swipe is the equivalent of a wheel gesture.
+      let touchStart = null;
+      addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) touchStart = e.touches[0].clientY;
+      }, { passive: true });
+      addEventListener('touchend', (e) => {
+        if (touchStart === null || !e.changedTouches.length) return;
+        const delta = touchStart - e.changedTouches[0].clientY;
+        touchStart = null;
+        if (Math.abs(delta) > 55) setTimeout(() => snapCharacter(Math.sign(delta)), 50);
+      }, { passive: true });
+
+      const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      addEventListener('scroll', request, { passive: true });
+      addEventListener('resize', request);
+      update();
+    })();
+  </script>
+  <script>
+    // ---------- About me: the picture slides in when the section comes into view ----------
+    (() => {
+      const art = document.getElementById('about-art');
+      if (!art) return;
+      if (!('IntersectionObserver' in window)) { art.classList.add('in'); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { art.classList.add('in'); io.disconnect(); } });
+      }, { threshold: 0.25 });
+      io.observe(art);
+    })();
+  </script>
+  <script>
+    // Reveal the framed story as it scrolls into view.
+    (() => {
+      const story = document.querySelector('.background-story');
+      if (!story) return;
+      if (!('IntersectionObserver' in window)) { story.classList.add('in'); return; }
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some(entry => entry.isIntersecting)) { story.classList.add('in'); io.disconnect(); }
+      }, { threshold: 0.12 });
+      io.observe(story);
+    })();
+  </script>
+  <script>
+    // ---------- Contact: Discord online count + phone number behind a human check ----------
+    (() => {
+      // Discord "widget.json" is a public summary of the server (name, people online, invite).
+      // Here it only feeds the little "N online" badge.
+      fetch('https://discord.com/api/guilds/1557706832951246868/widget.json')
+        .then((r) => r.json())
+        .then((d) => {
+          if (typeof d.presence_count === 'number') {
+            const el = document.getElementById('discord-online');
+            el.textContent = '🟢 ' + d.presence_count + ' online';
+            el.hidden = false;
+          }
+        })
+        .catch(() => {});
+
+      // The phone number is not written in the page: it is scrambled here and only decoded after the check.
+      const scrambled = [106, 98, 110, 119, 107, 109, 99, 119, 106, 106, 111, 108];
+      const readPhone = () => scrambled.map((n) => String.fromCharCode(n ^ 90)).join('');
+
+      const dlg = document.getElementById('verify');
+      const grid = document.getElementById('v-grid');
+      const msg = document.getElementById('v-msg');
+      const animals = { '🐱': 'cat', '🦊': 'fox', '🐶': 'dog', '🐰': 'rabbit', '🐻': 'bear', '🐼': 'panda', '🦁': 'lion', '🐸': 'frog', '🐵': 'monkey', '🐯': 'tiger' };
+      const others = Object.keys(animals);
+
+      function newChallenge() {
+        grid.innerHTML = '';
+        msg.textContent = '';
+        const wolves = new Set();
+        const count = 2 + Math.floor(Math.random() * 3);          // 2 to 4 wolves
+        while (wolves.size < count) wolves.add(Math.floor(Math.random() * 9));
+        for (let i = 0; i < 9; i++) {
+          const b = document.createElement('button');
+          const wolf = wolves.has(i);
+          const e = wolf ? '🐺' : others[Math.floor(Math.random() * others.length)];
+          b.type = 'button';
+          b.className = 'vt';
+          b.dataset.wolf = wolf ? '1' : '0';
+          b.textContent = e;
+          b.setAttribute('aria-label', wolf ? 'wolf' : animals[e]);
+          b.setAttribute('aria-pressed', 'false');
+          b.addEventListener('click', () => {
+            b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+          });
+          grid.appendChild(b);
+        }
+      }
+
+      function reveal() {
+        const phone = readPhone();
+        const tel = '+66' + phone.replace(/\D/g, '').slice(1);
+        const out = document.getElementById('phone-out');
+        out.innerHTML = '';
+        const a = document.createElement('a');
+        a.href = 'tel:' + tel; a.textContent = phone;
+        const copy = document.createElement('button');
+        copy.type = 'button'; copy.className = 'copy-btn'; copy.textContent = 'Copy';
+        copy.addEventListener('click', () => {
+          (navigator.clipboard ? navigator.clipboard.writeText(phone) : Promise.reject())
+            .then(() => { copy.textContent = 'Copied ✓'; setTimeout(() => (copy.textContent = 'Copy'), 1800); })
+            .catch(() => { copy.textContent = 'Press Ctrl+C'; });
+        });
+        out.append(a, copy);
+        out.hidden = false;
+        document.getElementById('show-phone').hidden = true;
+      }
+
+      document.getElementById('show-phone').addEventListener('click', () => { newChallenge(); dlg.showModal(); });
+      document.getElementById('v-cancel').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // click outside closes
+
+      document.getElementById('v-ok').addEventListener('click', () => {
+        const tiles = [...grid.children];
+        const ok = tiles.every((t) => (t.getAttribute('aria-pressed') === 'true') === (t.dataset.wolf === '1'));
+        if (ok) { dlg.close(); reveal(); }
+        else {
+          msg.textContent = 'Not quite. Here is a new one, try again.';
+          dlg.classList.remove('shake'); void dlg.offsetWidth; dlg.classList.add('shake');
+          setTimeout(newChallenge, 500);
+          setTimeout(() => (msg.textContent = 'Not quite. Try again.'), 520);
+        }
+      });
+    })();
+  </script>
+  <script>
+    // ---------- Entrance screen: start the music on "Enter" + browser check ----------
+    (() => {
+      const USE_ENTER_GATE = true;      // set to false to remove the entrance screen (music then starts on the first tap/click instead)
+
+      const gate = document.getElementById('gate');
+      const enter = document.getElementById('gate-enter');
+      const audio = document.getElementById('audio');
+      const root = document.documentElement;
+
+      if (!USE_ENTER_GATE) { root.classList.remove('gated'); gate.remove(); return; }
+
+      /* ----- what kind of browser is this? ----- */
+      const ua = navigator.userAgent || '';
+      const params = new URLSearchParams(location.search);
+      const force = (params.get('iab') || '').toLowerCase();    // test helper, e.g. ?iab=tiktok or ?iab=old
+
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const apps = [
+        ['TikTok',    /musical_ly|BytedanceWebview|TikTok|Bytedance|trill_/i],
+        ['Discord',   /Discord/i],
+        ['Instagram', /Instagram/i],
+        ['Messenger', /Messenger/i],
+        ['Facebook',  /FBAN|FBAV|FB_IAB|FBIOS/i],
+        ['LINE',      /\bLine\//i],
+        ['Snapchat',  /Snapchat/i],
+        ['X (Twitter)', /Twitter/i],
+        ['LinkedIn',  /LinkedInApp/i],
+        ['Pinterest', /Pinterest/i],
+        ['WeChat',    /MicroMessenger/i],
+        ['KakaoTalk', /KAKAOTALK/i]
+      ];
+      let appName = (apps.find(([, re]) => re.test(ua)) || [])[0] || '';
+      if (force && force !== 'old') appName = apps.map((a) => a[0]).find((n) => n.toLowerCase().startsWith(force)) || 'an app';
+      // generic web views: Android "wv", or an iPhone browser that has no "Safari" in its name
+      const genericWebView = /; wv\)/.test(ua) || (isIOS && /AppleWebKit/.test(ua) && !/Safari|CriOS|FxiOS|EdgiOS|OPiOS/.test(ua));
+      const inApp = !!appName || genericWebView;
+
+      // features the site relies on
+      const css = (p, v) => !!(window.CSS && CSS.supports && CSS.supports(p, v));
+      const selector = (s) => !!(window.CSS && CSS.supports && CSS.supports('selector(' + s + ')'));
+      const missing = [];
+      if (!css('clip-path', 'circle(10px at 10px 10px)')) missing.push('clip-path');
+      if (!('IntersectionObserver' in window)) missing.push('IntersectionObserver');
+      if (typeof HTMLDialogElement !== 'function') missing.push('dialog');
+      if (!selector(':has(*)')) missing.push('has');
+      if (!css('aspect-ratio', '1 / 1')) missing.push('aspect-ratio');
+      const outdated = force === 'old' || missing.length > 0;
+
+      /* ----- open in the real browser ----- */
+      const url = location.href;
+      const intentUrl = () =>
+        'intent://' + location.host + location.pathname + location.search +
+        '#Intent;scheme=' + location.protocol.replace(':', '') +
+        ';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE' +
+        ';S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+
+      function openInBrowser() {
+        if (isAndroid) location.href = intentUrl();            // asks Android to open the default browser
+        else if (!isIOS) window.open(url, '_blank', 'noopener'); // desktop apps usually send this to the default browser
+        // iPhone / iPad: apps do not allow this, so the steps below are the way
+      }
+
+      /* ----- the notice ----- */
+      const notice = document.getElementById('gate-notice');
+      const nTitle = document.getElementById('gn-title');
+      const nText = document.getElementById('gn-text');
+      const nSteps = document.getElementById('gn-steps');
+      const openBtn = document.getElementById('gn-open');
+      const copyBtn = document.getElementById('gn-copy');
+      const urlBox = document.getElementById('gn-url');
+
+      if (inApp || outdated) {
+        notice.hidden = false;
+        const steps = [];
+        if (inApp) {
+          const name = appName && appName !== 'an app' ? appName + '’s' : 'an app’s';
+          nTitle.textContent = '⚠️ You’re inside ' + name + ' built-in browser';
+          nText.textContent = 'In-app browsers often block music and animations or make this site look wrong. For the best experience, open it in your normal browser.';
+          if (isIOS) steps.push('Tap the ⋯ menu or the compass icon', 'Choose “Open in Safari” (or “Open in browser”)');
+          else if (isAndroid) steps.push('Tap “Open in browser” below', 'Or tap the ⋮ menu and choose “Open in Chrome” / “Open in browser”');
+          else steps.push('Press “Open in browser” below, or copy the link into Chrome, Edge, Firefox or Safari');
+          if (isIOS) openBtn.hidden = true;       // can't be forced on iPhone
+        } else {
+          nTitle.textContent = '⚠️ Your browser is a bit out of date';
+          nText.textContent = 'Some parts of this site (the page transitions, the phone check) may not work or look right. Please update it, or open the site in a recent Chrome, Edge, Firefox or Safari.';
+          openBtn.hidden = true;
+        }
+        steps.forEach((s) => { const li = document.createElement('li'); li.textContent = s; nSteps.appendChild(li); });
+        document.getElementById('gate-enter-label').textContent = 'Continue anyway';
+
+        openBtn.addEventListener('click', openInBrowser);
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(url);
+            copyBtn.textContent = 'Copied ✓';
+          } catch (e) {
+            urlBox.hidden = false; urlBox.value = url; urlBox.focus(); urlBox.select();
+            try { document.execCommand('copy'); copyBtn.textContent = 'Copied ✓'; } catch (e2) { copyBtn.textContent = 'Copy it from the box'; }
+          }
+          setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 2200);
+        });
+
+        // Android apps: try once, right away, to hand the page over to the real browser
+        if (inApp && isAndroid && !force && !sessionStorage.getItem('triedExternal')) {
+          try { sessionStorage.setItem('triedExternal', '1'); } catch (e) {}
+          setTimeout(() => { location.href = intentUrl(); }, 400);
+        }
+      }
+
+      /* ----- Enter: this click is what lets the browser play the music immediately ----- */
+      let entered = false;
+      function doEnter() {
+        if (entered) return;
+        entered = true;
+        if (audio) { const p = audio.play(); if (p && p.catch) p.catch(() => {}); }
+        gate.classList.add('leaving');
+        root.classList.remove('gated');
+        setTimeout(() => gate.remove(), 900);
+      }
+      enter.addEventListener('click', doEnter);
+      // Enter or Space also works while the entrance screen is open (the key press counts as the click for sound)
+      document.addEventListener('keydown', (e) => {
+        if (!entered && document.documentElement.classList.contains('gated') && (e.key === 'Enter' || e.key === ' ') && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') {
+          e.preventDefault(); doEnter();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
